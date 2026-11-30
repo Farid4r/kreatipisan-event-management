@@ -1,0 +1,9 @@
+<x-layouts.app title="Detail klien">
+    <div class="profile-heading"><div><p class="form-heading">Data pelanggan</p><h1 class="page-title">{{ $client->user->name }}</h1><p>{{ $client->user->email }}</p></div>@can('edit clients')<a class="button" href="{{ route('manage.clients.edit', $client) }}">Ubah klien</a>@endcan</div>
+    @if($errors->has('client'))<div class="notice notice-error" role="alert">{{ $errors->first('client') }}</div>@endif
+    <section class="surface management-detail"><h2 class="section-title">Informasi kontak</h2><dl class="detail-list"><div><dt>Telepon</dt><dd>{{ $client->phone }}</dd></div><div><dt>Alamat</dt><dd>{{ $client->address ?: 'Belum diisi.' }}</dd></div><div><dt>Catatan</dt><dd>{{ $client->notes ?: 'Tidak ada catatan.' }}</dd></div></dl></section>
+    <section class="management-section"><h2 class="section-title">Riwayat acara</h2>
+        @if($client->events->isEmpty())<div class="surface empty-state"><p>Belum ada acara untuk klien ini.</p></div>@else<div class="surface table-scroll"><table class="management-table"><thead><tr><th>Acara</th><th>Tanggal</th><th>Layanan</th><th>Status</th></tr></thead><tbody>@foreach($client->events as $event)<tr><td>{{ $event->event_name }}</td><td>{{ $event->event_date->format('d M Y') }}</td><td>{{ $event->services->pluck('name')->join(', ') ?: 'Belum ditentukan' }}</td><td>{{ ucfirst(str_replace('_', ' ', $event->status)) }}</td></tr>@endforeach</tbody></table></div>@endif
+    </section>
+    @can('delete clients')<form class="management-delete" method="POST" action="{{ route('manage.clients.destroy', $client) }}" onsubmit="return confirm('Hapus akun klien ini? Riwayat acara membuat penghapusan ditolak.');">@csrf @method('DELETE')<button class="button button-danger" type="submit">Hapus klien</button></form>@endcan
+</x-layouts.app>

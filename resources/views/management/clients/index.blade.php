@@ -1,0 +1,6 @@
+<x-layouts.app title="Klien">
+    <div class="profile-heading"><div><p class="form-heading">Data pelanggan</p><h1 class="page-title">Klien</h1></div>@can('create clients')<a class="button" href="{{ route('manage.clients.create') }}">Tambah klien</a>@endcan</div>
+    <form class="management-filters" method="GET" action="{{ route('manage.clients.index') }}"><x-ui.input name="search" label="Cari klien" :value="request('search')" placeholder="Nama, email, atau telepon" /><button class="button button-secondary" type="submit">Cari</button></form>
+    @if($clients->isEmpty())<section class="surface empty-state"><h2 class="section-title">Belum ada data klien</h2><p>Klien yang mendaftar atau ditambahkan akan tampil di sini.</p></section>
+    @else<div class="surface table-scroll"><table class="management-table"><thead><tr><th>Nama</th><th>Email</th><th>Telepon</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody>@foreach($clients as $client)<tr><td><a class="management-link" href="{{ route('manage.clients.show', $client) }}">{{ $client->user->name }}</a></td><td>{{ $client->user->email }}</td><td>{{ $client->phone }}</td><td><a class="text-link" href="{{ route('manage.clients.show', $client) }}">Detail</a></td></tr>@endforeach</tbody></table></div><div class="pagination-links">{{ $clients->links() }}</div>@endif
+</x-layouts.app>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'Kreatipisan' }} · Event Management</title>
+    <meta name="description" content="Kelola layanan dan persiapan acara bersama Kreatipisan.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+    <header class="public-header" x-data="{ open: false }">
+        <a class="public-brand" href="{{ route('home') }}">Kreatipisan</a>
+        <button class="button button-secondary public-menu-toggle" type="button" aria-label="Buka navigasi" :aria-expanded="open" @click="open = !open"><i data-lucide="menu" aria-hidden="true"></i></button>
+        <nav class="public-nav" :data-open="open" aria-label="Navigasi utama">
+            <a href="{{ route('services.index') }}">Layanan</a>
+            <a href="{{ route('login') }}">Masuk</a>
+            <a class="button" href="{{ route('register') }}">Mulai pemesanan</a>
+        </nav>
+    </header>
+    <main>{{ $slot }}</main>
+    <footer class="public-footer"><a class="public-brand" href="{{ route('home') }}">Kreatipisan</a><span>Event Management &amp; Scheduling System</span></footer>
+</body>
+</html>
