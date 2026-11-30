@@ -13,15 +13,20 @@
 </head>
 <body>
     <header class="public-header" x-data="{ open: false }">
-        <a class="public-brand" href="{{ route('home') }}">Kreatipisan</a>
+        <a class="public-brand brand-lockup" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""><span>Kreatipisan</span></a>
         <button class="button button-secondary public-menu-toggle" type="button" aria-label="Buka navigasi" :aria-expanded="open" @click="open = !open"><i data-lucide="menu" aria-hidden="true"></i></button>
         <nav class="public-nav" :data-open="open" aria-label="Navigasi utama">
             <a href="{{ route('services.index') }}">Layanan</a>
-            <a href="{{ route('login') }}">Masuk</a>
-            <a class="button" href="{{ route('register') }}">Mulai pemesanan</a>
+            @auth
+                @role('client')<a class="button" href="{{ route('bookings.create') }}">Mulai pemesanan</a>@else<a href="{{ route('dashboard') }}">Dashboard</a>@endrole
+            @else
+                <a href="{{ route('login') }}">Masuk</a>
+                <a href="{{ route('register') }}">Daftar klien</a>
+                <a class="button" href="{{ route('bookings.create') }}">Masuk &amp; pesan</a>
+            @endauth
         </nav>
     </header>
     <main>{{ $slot }}</main>
-    <footer class="public-footer"><a class="public-brand" href="{{ route('home') }}">Kreatipisan</a><span>Event Management &amp; Scheduling System</span></footer>
+    <footer class="public-footer"><a class="public-brand brand-lockup" href="{{ route('home') }}"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""><span>Kreatipisan</span></a><span>Event Management &amp; Scheduling System</span></footer>
 </body>
 </html>

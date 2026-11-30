@@ -1,0 +1,10 @@
+@php($payment = $payment ?? null)
+@php($prefix = $prefix ?? 'payment')
+<div class="payment-form-grid">
+    <div class="field"><label class="field-label" for="{{ $prefix }}_amount">Nominal (Rp)</label><input class="field-input" id="{{ $prefix }}_amount" type="number" name="amount" min="0.01" max="9999999999.99" step="0.01" value="{{ old('amount', $payment?->amount) }}" required></div>
+    <div class="field"><label class="field-label" for="{{ $prefix }}_type">Jenis pembayaran</label><select class="field-input" id="{{ $prefix }}_type" name="payment_type" required>@foreach(\App\Models\PaymentRecord::TYPES as $type)<option value="{{ $type }}" @selected(old('payment_type', $payment?->payment_type ?? 'dp') === $type)>{{ ['dp' => 'DP', 'installment' => 'Cicilan', 'final_payment' => 'Pelunasan', 'other' => 'Lainnya'][$type] }}</option>@endforeach</select></div>
+    <div class="field"><label class="field-label" for="{{ $prefix }}_method">Metode pembayaran</label><select class="field-input" id="{{ $prefix }}_method" name="payment_method" required>@foreach(\App\Models\PaymentRecord::METHODS as $method)<option value="{{ $method }}" @selected(old('payment_method', $payment?->payment_method ?? 'cash') === $method)>{{ ['cash' => 'Tunai', 'bank_transfer' => 'Transfer bank', 'other' => 'Lainnya'][$method] }}</option>@endforeach</select></div>
+    <div class="field"><label class="field-label" for="{{ $prefix }}_date">Tanggal pembayaran</label><input class="field-input" id="{{ $prefix }}_date" type="date" name="payment_date" value="{{ old('payment_date', $payment?->payment_date?->format('Y-m-d') ?? now()->toDateString()) }}" required></div>
+    <div class="field"><label class="field-label" for="{{ $prefix }}_reference">Nomor referensi</label><input class="field-input" id="{{ $prefix }}_reference" name="reference_number" maxlength="255" value="{{ old('reference_number', $payment?->reference_number) }}"></div>
+    <div class="field"><label class="field-label" for="{{ $prefix }}_notes">Catatan</label><input class="field-input" id="{{ $prefix }}_notes" name="notes" maxlength="2000" value="{{ old('notes', $payment?->notes) }}"></div>
+</div>

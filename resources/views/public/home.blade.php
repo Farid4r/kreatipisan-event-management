@@ -5,7 +5,7 @@
             <h1 class="public-title">Hari istimewa, persiapan lebih terarah.</h1>
             <p class="public-lead">Temukan layanan wedding organizer dan dokumentasi, lalu mulai susun kebutuhan acara Anda.</p>
             <div class="public-actions">
-                <a class="button" href="{{ route('register') }}">Mulai pemesanan</a>
+                <a class="button" href="{{ auth()->check() && !auth()->user()->hasRole('client') ? route('dashboard') : route('bookings.create') }}">{{ auth()->check() && !auth()->user()->hasRole('client') ? 'Ke dashboard' : 'Masuk dan pesan' }}</a>
                 <a class="button button-secondary" href="{{ route('services.index') }}">Lihat layanan</a>
             </div>
         </div>
@@ -25,5 +25,5 @@
         @endif
     </section>
 
-    <section class="public-cta"><div><p class="public-kicker">Langkah berikutnya</p><h2 class="section-title">Mulai rencanakan acara Anda</h2></div><a class="button button-warm" href="{{ route('register') }}">Buat akun klien</a></section>
+    <section class="public-cta"><div><p class="public-kicker">Langkah berikutnya</p><h2 class="section-title">Mulai rencanakan acara Anda</h2></div>@guest<a class="button button-warm" href="{{ route('register') }}">Buat akun klien</a>@else<a class="button button-warm" href="{{ auth()->user()->hasRole('client') ? route('bookings.create') : route('dashboard') }}">{{ auth()->user()->hasRole('client') ? 'Buat pemesanan' : 'Ke dashboard' }}</a>@endguest</section>
 </x-layouts.public>

@@ -1,0 +1,10 @@
+<x-layouts.app title="Detail kru">
+    <div class="profile-heading"><div><p class="form-heading">Tim Kreatipisan</p><h1 class="page-title">{{ $crewProfile->user->name }}</h1><p>{{ $crewProfile->user->email }}</p></div>@can('edit crew')<a class="button" href="{{ route('manage.crew.edit', $crewProfile) }}">Ubah kru</a>@endcan</div>
+    @if($errors->has('crew'))<div class="notice notice-error" role="alert">{{ $errors->first('crew') }}</div>@endif
+    <section class="surface management-detail"><h2 class="section-title">Profil kru</h2><dl class="detail-list"><div><dt>Spesialisasi</dt><dd>{{ $crewProfile->specialization }}</dd></div><div><dt>Kontak</dt><dd>{{ $crewProfile->contact_information ?: 'Belum diisi.' }}</dd></div><div><dt>Alamat</dt><dd>{{ $crewProfile->address ?: 'Belum diisi.' }}</dd></div></dl></section>
+    <section class="management-section"><h2 class="section-title">Riwayat penugasan</h2>
+        @if($crewProfile->assignments->isEmpty())<div class="surface empty-state"><p>Belum ada penugasan untuk kru ini.</p></div>
+        @else<div class="surface table-scroll"><table class="management-table"><thead><tr><th>Acara</th><th>Tanggal</th><th>Jabatan</th><th>Status acara</th><th>Status penugasan</th></tr></thead><tbody>@foreach($crewProfile->assignments as $assignment)<tr><td><a class="management-link" href="{{ route('manage.events.show', $assignment->event) }}">{{ $assignment->event->event_name }}</a></td><td>{{ $assignment->event->event_date->format('d M Y') }}</td><td>{{ $assignment->position }}</td><td>{{ ucfirst(str_replace('_', ' ', $assignment->event->status)) }}</td><td>{{ ucfirst($assignment->status) }}</td></tr>@endforeach</tbody></table></div>@endif
+    </section>
+    @can('delete crew') @if($crewProfile->assignments->isEmpty())<form class="management-delete" method="POST" action="{{ route('manage.crew.destroy', $crewProfile) }}" onsubmit="return confirm('Hapus profil dan akun kru ini?');">@csrf @method('DELETE')<button class="button button-danger" type="submit">Hapus kru</button></form>@endif @endcan
+</x-layouts.app>

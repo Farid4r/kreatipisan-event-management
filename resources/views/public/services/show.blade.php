@@ -5,6 +5,6 @@
         <h1 class="public-title">{{ $service->name }}</h1>
         <p class="public-lead">{{ $service->description }}</p>
         <p class="service-detail-price">Rp {{ number_format((float) $service->base_price, 0, ',', '.') }}</p>
-        <a class="button" href="{{ route('register') }}">Mulai pemesanan</a>
+        <a class="button" href="{{ auth()->check() && !auth()->user()->hasRole('client') ? route('dashboard') : route('bookings.create', ['services' => [$service->id]]) }}">{{ auth()->check() && !auth()->user()->hasRole('client') ? 'Kembali ke dashboard' : 'Masuk dan pesan' }}</a>
     </article>
 </x-layouts.public>

@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PaymentRecord extends Model
 {
+    public const STATUSES = ['pending', 'verified', 'rejected'];
+
+    public const TYPES = ['dp', 'installment', 'final_payment', 'other'];
+
+    public const METHODS = ['cash', 'bank_transfer', 'other'];
+
     protected $fillable = ['event_id', 'recorded_by', 'amount', 'payment_type', 'payment_method', 'payment_date', 'status', 'reference_number', 'notes'];
 
     protected function casts(): array
