@@ -80,6 +80,9 @@ class BookingController extends Controller
             $verifiedPaymentCents = $booking->verifiedPaymentTotalCents();
             $remainingBalanceCents = $booking->remainingBalanceCents();
         }
+        if ($request->user()->can('view own event documentations')) {
+            $booking->load('documentations.uploader');
+        }
 
         return view('client.bookings.show', compact('booking', 'total', 'verifiedPaymentCents', 'remainingBalanceCents'));
     }

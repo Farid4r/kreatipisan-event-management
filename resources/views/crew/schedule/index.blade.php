@@ -6,6 +6,7 @@
             <dl class="detail-list"><div><dt>Posisi</dt><dd>{{ $assignment->position }}</dd></div><div><dt>Lokasi</dt><dd>{{ $assignment->event->venue }}</dd></div></dl>
             @if($assignment->event->schedules->isNotEmpty())<ol class="event-timeline">@foreach($assignment->event->schedules as $schedule)<li><time>{{ substr($schedule->start_time, 0, 5) }}–{{ substr($schedule->end_time, 0, 5) }}</time><div><h3>{{ $schedule->activity_name }}</h3>@if($schedule->description)<p>{{ $schedule->description }}</p>@endif</div><span class="timeline-sequence">{{ $schedule->sequence }}</span></li>@endforeach</ol>@else<p class="form-heading">Rundown belum tersedia.</p>@endif
             <a class="button button-secondary" href="{{ route('calendar.events.show', $assignment->event) }}">Lihat detail jadwal</a>
+            @can('upload documentations')<a class="button button-secondary" href="{{ route('crew.documentations.create', $assignment->event) }}">Unggah dokumentasi</a>@endcan
         </article>
     @endforeach</div>@endif
 </x-layouts.app>

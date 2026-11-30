@@ -40,6 +40,11 @@
             <i data-lucide="wallet" aria-hidden="true"></i><span>Pembayaran</span>
         </a>
     @endcan
+    @can('view reports')
+        <a class="sidebar-link" href="{{ route('manage.reports.index') }}" @if(request()->routeIs('manage.reports.*')) aria-current="page" @endif>
+            <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span>Laporan</span>
+        </a>
+    @endcan
     @canany(['view schedules', 'view own schedules', 'view assigned schedules'])
         <a class="sidebar-link" href="{{ route('calendar.index') }}" @if(request()->routeIs('calendar.*')) aria-current="page" @endif>
             <i data-lucide="calendar-range" aria-hidden="true"></i><span>Kalender</span>

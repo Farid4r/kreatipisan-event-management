@@ -5,11 +5,14 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Client\BookingController;
 use App\Http\Controllers\CrewScheduleController;
 use App\Http\Controllers\CrewTaskController;
+use App\Http\Controllers\DocumentationController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Management\ClientController;
 use App\Http\Controllers\Management\CrewController;
 use App\Http\Controllers\Management\EventAssignmentController;
 use App\Http\Controllers\Management\EventController;
 use App\Http\Controllers\Management\PaymentRecordController;
+use App\Http\Controllers\Management\ReportController;
 use App\Http\Controllers\Management\ServiceController;
 use App\Http\Controllers\Management\TaskController;
 use App\Http\Controllers\ProfileController;
@@ -39,8 +42,9 @@ Route::middleware('auth')->group(function () {
         return redirect()->route("dashboard.{$role}");
     })->name('dashboard');
     foreach (['admin', 'organizer', 'crew', 'client'] as $role) {
-        Route::view("/dashboard/{$role}", 'dashboard.index', compact('role'))
+        Route::get("/dashboard/{$role}", [DashboardController::class, 'show'])
             ->middleware("role:{$role}")
+            ->defaults('role', $role)
             ->name("dashboard.{$role}");
     }
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -50,6 +54,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/crew/schedule', [CrewScheduleController::class, 'index'])->middleware(['role:crew', 'permission:view assigned events'])->name('crew.schedule.index');
     Route::get('/crew/tasks', [CrewTaskController::class, 'index'])->middleware(['role:crew', 'permission:view own tasks'])->name('crew.tasks.index');
     Route::patch('/crew/tasks/{task}', [CrewTaskController::class, 'update'])->middleware(['role:crew', 'permission:update own tasks'])->name('crew.tasks.update');
+    Route::get('/crew/events/{event}/documentations/create', [DocumentationController::class, 'crewIndex'])->middleware(['role:crew', 'permission:upload documentations'])->name('crew.documentations.create');
+    Route::post('/crew/events/{event}/documentations', [DocumentationController::class, 'storeCrew'])->middleware(['role:crew', 'permission:upload documentations'])->name('crew.documentations.store');
+    Route::get('/documentations/{documentation}/file', [DocumentationController::class, 'file'])->name('documentations.file');
 
     Route::middleware(['role:client', 'permission:create bookings'])->group(function () {
         Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
@@ -82,7 +89,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/manage/events', [EventController::class, 'store'])->middleware('permission:create events')->name('manage.events.store');
     Route::get('/manage/events', [EventController::class, 'index'])->middleware('permission:view events')->name('manage.events.index');
     Route::get('/manage/events/{event}', [EventController::class, 'show'])->middleware('permission:view events')->name('manage.events.show');
+    Route::post('/manage/events/{event}/documentations', [DocumentationController::class, 'storeOrganizer'])->middleware('permission:upload documentations')->name('manage.events.documentations.store');
+    Route::delete('/manage/events/{event}/documentations/{documentation}', [DocumentationController::class, 'destroy'])->middleware('permission:delete documentations')->name('manage.events.documentations.destroy');
     Route::get('/manage/payments', [PaymentRecordController::class, 'index'])->middleware('permission:view payments')->name('manage.payments.index');
+    Route::get('/manage/reports', [ReportController::class, 'index'])->middleware('permission:view reports')->name('manage.reports.index');
     Route::post('/manage/events/{event}/payments', [PaymentRecordController::class, 'store'])->middleware('permission:create payments')->name('manage.events.payments.store');
     Route::put('/manage/events/{event}/payments/{payment}', [PaymentRecordController::class, 'update'])->middleware('permission:edit payments')->name('manage.events.payments.update');
     Route::patch('/manage/events/{event}/payments/{payment}/verify', [PaymentRecordController::class, 'verify'])->middleware('permission:verify payments')->name('manage.events.payments.verify');

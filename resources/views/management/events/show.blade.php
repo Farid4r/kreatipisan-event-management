@@ -24,6 +24,27 @@
                 @can('create payments')<form class="surface schedule-create payment-create" method="POST" action="{{ route('manage.events.payments.store', $event) }}">@csrf<h3>Catat pembayaran diterima</h3>@include('management.payments._form-fields', ['prefix' => 'new_payment'])<button class="button" type="submit">Simpan pembayaran</button></form>@endcan
             </section>
         @endcan
+        @can('view documentations')
+            <section class="schedule-management">
+                <h2 class="section-title">Dokumentasi acara</h2>
+                @if($event->documentations->isEmpty())<p class="form-heading">Belum ada dokumentasi.</p>@else
+                    <div class="documentation-grid">
+                        @foreach($event->documentations as $documentation)
+                            <article class="surface documentation-card">
+                                <a href="{{ route('documentations.file', $documentation) }}" target="_blank" rel="noopener">
+                                    @if($documentation->file_type === 'photo')<img src="{{ route('documentations.file', $documentation) }}" alt="{{ $documentation->title }}">@else<video src="{{ route('documentations.file', $documentation) }}" controls preload="metadata" aria-label="{{ $documentation->title }}"></video>@endif
+                                    <strong>{{ $documentation->title }}</strong>
+                                </a>
+                                <p>{{ $documentation->description ?: 'Tanpa deskripsi.' }}</p>
+                                <small>Diunggah oleh {{ $documentation->uploader->name }} · {{ $documentation->created_at->format('d M Y') }}</small>
+                                @can('delete documentations')<form method="POST" action="{{ route('manage.events.documentations.destroy', [$event, $documentation]) }}" onsubmit="return confirm('Hapus dokumentasi ini?');">@csrf @method('DELETE')<button class="button button-danger" type="submit">Hapus dokumentasi</button></form>@endcan
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+                @can('upload documentations')<form class="surface schedule-create" method="POST" enctype="multipart/form-data" action="{{ route('manage.events.documentations.store', $event) }}">@csrf<h3>Unggah dokumentasi</h3><div class="field"><label class="field-label" for="management_documentation_title">Judul</label><input class="field-input" id="management_documentation_title" name="title" maxlength="255" required></div><div class="field"><label class="field-label" for="management_documentation_type">Jenis file</label><select class="field-input" id="management_documentation_type" name="file_type" required><option value="photo">Foto (JPG, PNG, WebP · maks. 10 MB)</option><option value="video">Video (MP4, MOV · maks. 35 MB)</option></select></div><div class="field"><label class="field-label" for="management_documentation_file">File</label><input class="field-input" id="management_documentation_file" type="file" name="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" required></div><div class="field"><label class="field-label" for="management_documentation_description">Deskripsi</label><textarea class="field-input field-textarea" id="management_documentation_description" name="description" maxlength="5000"></textarea></div><button class="button" type="submit">Unggah</button></form>@endcan
+            </section>
+        @endcan
         <section class="schedule-management">
             <h2 class="section-title">Rundown acara</h2>
             @if($event->schedules->isEmpty())
