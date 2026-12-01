@@ -1,7 +1,7 @@
 <x-layouts.app title="Kalender acara">
     <p class="form-heading">Jadwal Kreatipisan</p><h1 class="page-title">Kalender acara</h1>
     @if($errors->any())<div class="notice notice-error" role="alert">Pilih bulan kalender dengan format yang valid.</div>@endif
-    <div class="calendar-heading"><a class="button button-secondary" href="{{ route('calendar.index', ['month' => $previousMonth]) }}" aria-label="Bulan sebelumnya">‹</a><h2 class="section-title">{{ $month->locale('id')->translatedFormat('F Y') }}</h2><a class="button button-secondary" href="{{ route('calendar.index', ['month' => $nextMonth]) }}" aria-label="Bulan berikutnya">›</a></div>
+    <div class="calendar-heading"><a class="button button-secondary icon-circle" href="{{ route('calendar.index', ['month' => $previousMonth]) }}" aria-label="Bulan sebelumnya">‹</a><h2 class="section-title">{{ $month->locale('id')->translatedFormat('F Y') }}</h2><a class="button button-secondary icon-circle" href="{{ route('calendar.index', ['month' => $nextMonth]) }}" aria-label="Bulan berikutnya">›</a></div>
     <div class="calendar-scroll"><table class="calendar-grid"><caption class="sr-only">Kalender {{ $month->locale('id')->translatedFormat('F Y') }}</caption><thead><tr>@foreach(['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $weekday)<th class="calendar-weekday" scope="col">{{ $weekday }}</th>@endforeach</tr></thead><tbody>
         @foreach($days->chunk(7) as $week)<tr>@foreach($week as $day)
             @php($dayEvents = $eventsByDay->get($day->toDateString(), collect()))

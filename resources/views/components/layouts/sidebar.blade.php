@@ -1,7 +1,12 @@
 <button x-cloak x-show="sidebarOpen" class="sidebar-backdrop" type="button" aria-label="Tutup navigasi" @click="sidebarOpen = false"></button>
 <aside id="main-sidebar" class="sidebar" :data-open="sidebarOpen" aria-label="Navigasi utama">
-    <a class="sidebar-brand brand-lockup" href="{{ route('profile.edit') }}"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""><span>Kreatipisan</span></a>
-    <p class="sidebar-label">Akun</p>
+    <a class="sidebar-brand brand-lockup" href="{{ route('profile.edit') }}"><span class="brand-mark-pill"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""></span><span>Kreatipisan</span></a>
+    <p class="sidebar-label">Menu</p>
+    @can('view dashboard')
+        <a class="sidebar-link" href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Dashboard</span>
+        </a>
+    @endcan
     <a class="sidebar-link" href="{{ route('profile.edit') }}" @if(request()->routeIs('profile.*')) aria-current="page" @endif>
         <i data-lucide="users" aria-hidden="true"></i><span>Profil</span>
     </a>

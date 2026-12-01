@@ -1,11 +1,11 @@
 # STYLE GUIDE
 # Event Management & Scheduling System
 
-**Design System:** Dark Teal Modern  
-**Document Version:** 1.0  
-**Status:** Approved Design Direction  
-**Last Updated:** November 2026  
-**Frontend:** Blade + Tailwind CSS + Alpine.js
+**Design System:** Deep Olive & Electric Lime
+**Document Version:** 2.0
+**Status:** Approved Design Direction
+**Last Updated:** December 2026
+**Frontend:** Blade + Tailwind CSS v4 + Alpine.js
 
 ---
 
@@ -13,33 +13,33 @@
 
 ## 1.1 Design Direction
 
-The application uses a Dark Teal Modern visual identity inspired by the supplied color palette and UI component references.
+The application uses a **Deep Olive & Electric Lime** visual identity inspired by the supplied UI reference (`referensi ui.jpg`).
 
-The design combines a dark, sophisticated interface with elegant typography, subtle surfaces, rounded components, and carefully controlled accent colors.
+The design pairs deep obsidian-olive operational surfaces with high-contrast Electric Lime hero cards, pill-shaped interactive controls, geometric sans-serif typography, and tabular numeric precision.
 
 The interface should communicate:
 
 - Professionalism.
-- Elegance.
 - Modernity.
+- High visual clarity and contrast.
 - Reliability.
 - Simplicity.
 - Operational efficiency.
 
-The application must look like a professional event management platform, not a generic admin dashboard or a wedding invitation website.
+The application must look like a modern, cohesive event management platform rather than a generic admin template.
 
 ## 1.2 Core Design Principles
 
-### A. Dark Teal Identity
+### A. Deep Olive & Electric Lime Contrast
 
-Deep teal is the primary visual identity of the application.
+Deep obsidian olive forms the calm, focused operational canvas, while Electric Lime highlights primary actions, active navigation states, and key summary/hero surfaces.
 
-Use deep teal for:
-- Sidebar.
-- Primary navigation.
-- Primary buttons.
-- Active navigation states.
-- Important interactive elements.
+Use Electric Lime for:
+- Primary buttons (pill-shaped).
+- Active sidebar navigation pills.
+- Public hero and CTA banners.
+- Auth aside panel.
+- Highlighted primary dashboard stat card and key numeric callouts.
 
 ### B. Clear Visual Hierarchy
 
@@ -76,102 +76,77 @@ Forms, tables, calendars, and operational dashboards must remain easy to read an
 
 ## 2.1 Primary Brand Palette
 
-The following colors are derived from the supplied primary palette reference.
+The following colors are derived from `resources/css/app.css` and `referensi ui.jpg`.
 
 | Token | Hex | Purpose |
 |---|---|---|
-| Midnight | #0A0F14 | Deep background |
-| Deep Teal | #0F3D3E | Primary brand and sidebar |
-| Muted Teal | #2E6F73 | Secondary brand and interactive surfaces |
-| Slate | #7F8A9B | Muted information |
-| Warm Beige | #EADCC8 | Warm accent and decorative surfaces |
-| Burnt Orange | #C6601F | Limited accent highlight |
+| Obsidian Olive (`--color-midnight`) | `#091004` | Deep application background & dark text on lime |
+| Elevated Olive (`--color-bg-elevated`) | `#0E1707` | Sidebar, table headers, and input backgrounds |
+| Electric Lime (`--color-lime`) | `#B8EC2C` | Primary buttons, active navigation, focus rings |
+| Bright Lime (`--color-lime-bright`) | `#D7F970` | Hover highlights, links, key metrics, and gradient end |
+| Soft Lime (`--color-lime-soft`) | `#E4FA8D` | Highlighted prices and secondary lime accents |
+| Deep Lime (`--color-lime-deep`) | `#86B817` | Pressed/deeper lime accent |
+| Olive Slate (`--color-slate`) | `#748469` | Muted labels, metadata, and table headers |
 
-These color values must be centralized and reused throughout the application.
+These color values must be centralized in `:root` inside `resources/css/app.css` and reused throughout the application.
 
 ## 2.2 Neutral Palette
 
-Additional neutral colors are required for readability and surface separation.
+Additional neutral olive colors are used for readability and surface separation.
 
 | Token | Hex | Purpose |
 |---|---|---|
-| Text Primary | #FAF9F4 | Main text |
-| Text Secondary | #C4C8C5 | Secondary text |
-| Text Muted | #7F8A9B | Supporting text |
-| Border | #26383A | Component borders |
-| Surface | #111B20 | Main card surface |
-| Surface Elevated | #17272B | Elevated card surface |
-| Surface Interactive | #1D3437 | Hover and active surfaces |
-| White | #FFFFFF | High-contrast text and selected light content |
+| Text Primary (`--color-text`) | `#F5F9ED` | Main text on dark surfaces |
+| Text Secondary (`--color-text-secondary`) | `#A6B59B` | Secondary text and descriptions |
+| Text Muted (`--color-slate`) | `#748469` | Supporting text and uppercase labels |
+| Text on Lime (`--color-on-lime`) | `#091004` | High-contrast text on lime surfaces |
+| Border (`--color-border`) | `#263819` | Standard component borders |
+| Border Strong (`--color-border-strong`) | `#395326` | Interactive/secondary button and modal borders |
+| Surface (`--color-surface`) | `#121C0A` | Main card surface |
+| Surface Elevated (`--color-surface-raised`) | `#18250E` | Elevated card, secondary button, and modal surface |
+| Surface Interactive (`--color-surface-hover`) | `#213214` | Hover and interactive surfaces |
 
 ## 2.3 Color Usage Rules
 
-### Midnight — #0A0F14
+### Obsidian Olive — `#091004`
 
 Used for:
 - Main application background.
-- Dark sections.
-- Dark overlay.
-- Modal backdrop.
+- High-contrast text and dark CTA buttons on Electric Lime surfaces.
+- Calendar outside-month cells and media containers.
 
-### Deep Teal — #0F3D3E
-
-Used for:
-- Main sidebar.
-- Primary navigation identity.
-- Primary buttons.
-- Active menu indicators.
-- Important interactive elements.
-
-### Muted Teal — #2E6F73
+### Elevated Olive — `#0E1707`
 
 Used for:
-- Secondary buttons.
-- Active tabs.
-- Interactive cards.
-- Secondary emphasis.
-- Selected navigation states.
+- Main sidebar background.
+- Input field backgrounds.
+- Table header rows (`thead`).
 
-### Slate — #7F8A9B
+### Electric Lime & Bright Lime — `#B8EC2C` / `#D7F970`
 
 Used for:
-- Muted labels.
-- Metadata.
-- Placeholder text.
-- Disabled information.
-- Supporting descriptions.
+- Primary pill buttons.
+- Active sidebar link pill (`--gradient-lime`).
+- Public hero and CTA banners (`--gradient-lime-card`).
+- Auth aside panel.
+- Highlighted first dashboard stat card.
+- Text links (`.management-link`, `.text-link`) and key numeric totals.
 
-### Warm Beige — #EADCC8
+### Olive Slate — `#748469`
 
 Used for:
-- Decorative highlights.
-- Special content surfaces.
-- Selected warm visual elements.
-- Subtle branding accents.
-
-Do not use warm beige as the default text color on a light background.
-
-### Burnt Orange — #C6601F
-
-Used selectively for:
-- Special highlights.
-- Important announcements.
-- Featured content.
-- Small visual indicators.
-- Limited promotional elements.
-
-Burnt Orange must not become the dominant application color.
-
-Do not use orange for every primary button, navigation item, or card.
+- Sidebar section labels.
+- Table column headers.
+- Metadata and supporting labels.
 
 ## 2.4 Color Distribution
 
 Recommended approximate visual distribution:
 
-- 55% Midnight and dark surfaces.
-- 25% Deep Teal and Muted Teal.
-- 15% neutral text and supporting surfaces.
-- 5% Warm Beige and Burnt Orange accents.
+- 60% Obsidian Olive (`#091004`, `#0E1707`) and dark surfaces (`#121C0A`).
+- 20% Neutral olive text, borders, and elevated surfaces (`#18250E`, `#263819`).
+- 15% Electric Lime & Bright Lime (`#B8EC2C`, `#D7F970`) for hero/featured cards, primary buttons, and active states.
+- 5% Semantic status indicators.
 
 These percentages are visual guidelines, not strict CSS constraints.
 
@@ -179,18 +154,13 @@ These percentages are visual guidelines, not strict CSS constraints.
 
 Operational status colors must remain distinguishable from brand colors.
 
-| Status | Color | Hex |
+| Status | Color | Hex (Text / Bg / Border) |
 |---|---|---|
-| Success | Green | #22C55E |
-| Warning | Amber | #F59E0B |
-| Error | Red | #EF4444 |
-| Information | Blue | #3B82F6 |
-| Pending | Amber | #F59E0B |
-| Confirmed | Teal | #2E6F73 |
-| In Progress | Indigo | #6366F1 |
-| Completed | Green | #22C55E |
-| Rejected | Red | #EF4444 |
-| Cancelled | Gray | #64748B |
+| Success / Completed | Green | `#4ADE80` / `#122D15` / `#1F4D25` |
+| Warning / Pending | Yellow | `#FACC15` / `#2E2409` / `#4E3D10` |
+| Error / Rejected | Red | `#F87171` / `#341313` / `#5B2020` |
+| Information / In Progress | Blue | `#60A5FA` / `#112536` / `#1D3F5C` |
+| Neutral / Cancelled | Sage Gray | `#C4D1B8` / `#1D2716` / `#2E3E23` |
 
 Status badges must have both readable text and a distinguishing color.
 
@@ -202,77 +172,53 @@ Never communicate status using color alone.
 
 ## 3.1 Font Families
 
-The application uses two primary font families.
+The application uses a unified geometric sans-serif font stack.
 
-### Display Font: Playfair Display
-
-Purpose:
-- Main page headings.
-- Hero headings.
-- Event names.
-- Featured content titles.
-- Special editorial elements.
-
-Character:
-- Elegant.
-- Sophisticated.
-- Editorial.
-- Premium.
-
-### Interface Font: DM Sans
+### Display & Interface Font: Plus Jakarta Sans (with DM Sans fallback)
 
 Purpose:
-- Body text.
-- Navigation.
-- Buttons.
-- Forms.
-- Data tables.
-- Dashboard statistics.
-- Labels.
-- Supporting information.
+- Hero and page headings (`700–800` weight, tight tracking `-0.025em` to `-0.03em`).
+- Section and card headings (`700` weight).
+- Body text, navigation, buttons, forms, data tables, and dashboard statistics.
 
 Character:
 - Modern.
-- Clean.
-- Readable.
-- Professional.
+- Geometric.
+- Crisp and high-legibility.
+- Clean numeric alignment (`font-variant-numeric: tabular-nums` for prices, dates, times, and counts).
 
 ## 3.2 Typography Hierarchy
 
 | Element | Font | Size | Weight |
 |---|---|---|---|
-| Hero Heading | Playfair Display | 48–64px | Regular |
-| Page Heading | Playfair Display | 28–36px | Regular |
-| Section Heading | DM Sans | 20–24px | Semibold |
-| Card Heading | DM Sans | 16–18px | Semibold |
-| Body | DM Sans | 14–16px | Regular |
-| Supporting Text | DM Sans | 12–14px | Regular |
-| Navigation | DM Sans | 14px | Medium |
-| Button | DM Sans | 14px | Semibold |
-| Metadata | DM Sans | 12px | Regular |
+| Hero Heading | Plus Jakarta Sans | 38–70px (`clamp(2.4rem, 5.5vw, 4.4rem)`) | Extrabold (800) |
+| Page Heading | Plus Jakarta Sans | 30–38px (`clamp(1.85rem, 3vw, 2.35rem)`) | Bold (700) |
+| Section Heading | Plus Jakarta Sans | 19px | Bold (700) |
+| Card Heading | Plus Jakarta Sans | 16–20px | Bold (700) |
+| Body | Plus Jakarta Sans | 15px | Regular (400) |
+| Supporting Text | Plus Jakarta Sans | 13–14px | Regular/Medium (400–500) |
+| Navigation | Plus Jakarta Sans | 14px | Medium/Bold (500–700) |
+| Button | Plus Jakarta Sans | 14px | Bold (700) |
+| Metadata / Table Header | Plus Jakarta Sans | 11–12px | Bold (700) |
 
-Typography sizes may adapt responsively.
+Typography sizes adapt responsively via `clamp()`.
 
 ## 3.3 Typography Rules
 
-1. Use Playfair Display selectively.
-2. Use DM Sans for operational information.
-3. Avoid using multiple font families beyond the defined system.
-4. Maintain readable line heights.
-5. Avoid excessive letter spacing in body text.
-6. Use uppercase typography only for small labels or metadata when appropriate.
-7. Avoid oversized headings inside operational dashboard cards.
+1. Use `Plus Jakarta Sans` consistently across display and operational UI.
+2. Use `font-variant-numeric: tabular-nums` for all prices, schedules, and dashboard counts.
+3. Maintain readable line heights (`1.55` for body, `1.05–1.15` for headings).
+4. Use uppercase typography only for small section labels and table column headers.
+5. Keep high contrast (`#091004` on lime surfaces, `#F5F9ED` on dark olive surfaces).
 
 ## 3.4 Font Implementation
 
-Use locally hosted or properly loaded Google Fonts.
+Loaded via Google Fonts in `app.blade.php`, `public.blade.php`, and `guest.blade.php`:
 
-Recommended font configuration:
+- `Plus Jakarta Sans`: weights 400, 500, 600, 700, and 800.
+- `DM Sans`: weights 400, 500, 600, and 700 (fallback).
 
-- Playfair Display: weights 400 and 500.
-- DM Sans: weights 400, 500, 600, and 700.
-
-Provide sensible fallback fonts.
+Provide `ui-sans-serif, system-ui, sans-serif` as system fallbacks.
 
 ---
 
@@ -296,11 +242,12 @@ Authenticated pages use:
 
 Sidebar primary color:
 
-#0F3D3E
+`#0E1707` (with `#263819` right border and `--gradient-lime` active pill `#B8EC2C` → `#DDF976` with `#091004` text)
 
 Specifications:
 
-- Fixed or sticky positioning on desktop.
+- Fixed positioning on desktop (`264px` width).
+- Brand lockup with `.brand-mark-pill` (`34px` rounded square with lime gradient).
 - Collapsible navigation when appropriate.
 - Responsive drawer on mobile.
 - Clear active navigation state.
@@ -401,43 +348,35 @@ Rules:
 
 # 6. BORDER RADIUS AND SHAPE
 
-The application uses rounded components inspired by the supplied UI reference.
+The application uses generous rounded corners and pill controls inspired by `referensi ui.jpg`.
 
 | Component | Radius |
 |---|---|
-| Small button | 8px |
-| Input field | 10px |
-| Standard card | 14px |
-| Large card | 18px |
-| Modal | 18px |
-| Badge | Full rounded |
-| Avatar | Full rounded |
-
-Avoid excessive pill-shaped elements for ordinary dashboard components.
-
-Pill-shaped buttons may be used selectively for special actions or compact controls.
+| Buttons & Sidebar Links | `999px` (Pill) |
+| Circular Icon Controls (`.icon-circle`) | `999px` (`42px x 42px`) |
+| Brand Mark Pill (`.brand-mark-pill`) | `10px` |
+| Input Field | `14px` |
+| Task / Payment / Service Choice Tiles | `16px` |
+| Standard Card / Surface / Calendar | `20px` |
+| Modal & Auth Card | `24px` |
+| Public CTA Banner | `28px` |
+| Public Hero Banner | `32px` |
+| Badge | `999px` (Full rounded) |
 
 ---
 
 # 7. SHADOWS AND DEPTH
 
-Use subtle shadows to establish visual hierarchy.
+Use controlled shadows and crisp olive borders to establish visual hierarchy.
 
 Recommended approach:
 
-- Small shadow for dropdowns.
-- Medium shadow for modal and floating elements.
-- Minimal shadow for standard cards.
-- Border-based separation for ordinary dashboard sections.
+- Card shadow (`--shadow-card`): `0 12px 32px -16px rgba(0, 0, 0, 0.65)`
+- Lime highlight shadow (`--shadow-lime`): `0 10px 28px -10px rgba(184, 236, 44, 0.35)` for primary button hover, active sidebar pill, and featured stat card.
+- Translucent sticky headers (`.topbar`, `.public-header`): `backdrop-filter: blur(12px)`.
+- Modal backdrop: `rgba(6, 10, 3, 0.78)` with `blur(6px)`.
 
-Avoid:
-- Heavy black shadows.
-- Excessive glow effects.
-- Strong neumorphism.
-- Excessive backdrop blur.
-- Decorative shadows on every component.
-
-The overall interface should remain clean and controlled.
+The overall interface should remain sharp, high-contrast, and uncluttered.
 
 ---
 
@@ -447,38 +386,41 @@ All components must be reusable and consistent.
 
 ## 8.1 Buttons
 
-### Primary Button
+### Primary Button (`.button`)
 
-- Background: Deep Teal.
-- Text: #FAF9F4.
-- Radius: 8px.
-- Font: DM Sans Semibold.
-- Hover: Slightly lighter teal.
-- Focus: Visible focus ring.
+- Background: Electric Lime (`#B8EC2C`).
+- Text: Obsidian Olive (`#091004`).
+- Radius: `999px` (pill).
+- Font: Plus Jakarta Sans Bold (`700`).
+- Hover: Bright Lime (`#D7F970`) with `--shadow-lime`.
+- Focus: Visible lime focus ring.
 
-### Secondary Button
+### Secondary Button (`.button-secondary`)
 
-- Background: Surface Elevated.
-- Text: Text Primary.
-- Border: Border.
-- Hover: Surface Interactive.
+- Background: Surface Elevated (`#18250E`).
+- Text: Text Primary (`#F5F9ED`).
+- Border: Border Strong (`#395326`).
+- Hover: Surface Interactive (`#213214`) with lime border.
 
-### Accent Button
+### Dark-on-Lime / Warm Button (`.button-warm`)
 
-- Background: Burnt Orange.
-- Text: White.
-- Use only for specific highlighted actions.
+- Background: Obsidian Olive (`#091004`).
+- Text: Bright Lime (`#D7F970`).
+- Used on Electric Lime hero and CTA surfaces.
 
-### Danger Button
+### Danger Button (`.button-danger`)
 
-- Background: Red.
-- Text: White.
+- Background: `#451212` with `#7F1D1D` border.
+- Text: `#FECACA`.
 
-Button sizes:
+### Circular Icon Button (`.icon-circle`)
 
-- Small: 32px height.
-- Medium: 40px height.
-- Large: 48px height.
+- `42px x 42px`, `border-radius: 999px`, `padding: 0`.
+- Used for mobile menu triggers and calendar month navigation.
+
+Button sizing:
+
+- Minimum touch height: `44px` (`42px` for `.icon-circle`).
 
 All buttons must include:
 - Hover state.
@@ -490,13 +432,11 @@ All buttons must include:
 
 Input fields use:
 
-- Dark surface background.
-- Subtle border.
-- Light text.
-- Muted placeholder.
-- Deep teal focus indicator.
-- Consistent padding.
-- Rounded corners.
+- Elevated Olive background (`#0E1707`).
+- Border (`#263819`), hover border (`#395326`).
+- Light text (`#F5F9ED`).
+- Electric Lime focus indicator (`#B8EC2C` border + soft lime outline).
+- Consistent padding (`10px 14px`) and `14px` border radius.
 
 Input states:
 
@@ -515,7 +455,7 @@ Do not rely exclusively on placeholders.
 
 Dropdowns must:
 
-- Use dark elevated surfaces.
+- Use dark elevated surfaces (`#0E1707` / `#18250E`).
 - Have clear selected states.
 - Support keyboard interaction.
 - Provide sufficient contrast.
@@ -523,13 +463,14 @@ Dropdowns must:
 
 ## 8.4 Cards
 
-Cards use:
+Cards (`.surface.card`) use:
 
-- Surface: #111B20.
-- Border: #26383A.
-- Radius: 14–18px.
-- Padding: 20–24px.
-- Subtle shadow where necessary.
+- Surface: `#121C0A`.
+- Border: `#263819`.
+- Radius: `20px`.
+- Padding: `24px`.
+- Shadow: `--shadow-card`.
+- First `.dashboard-stat` card uses `--gradient-lime-card` with `#091004` text as a visual anchor.
 
 Cards must have clear content hierarchy.
 
@@ -740,18 +681,23 @@ Recommended icons:
 
 | Purpose | Icon |
 |---|---|
-| Dashboard | LayoutDashboard |
-| Events | CalendarDays |
-| Bookings | ClipboardList |
-| Clients | Users |
-| Services | BriefcaseBusiness |
-| Crew | Camera |
-| Tasks | ListChecks |
-| Payments | Wallet |
-| Documentation | Images |
-| Reports | ChartNoAxesCombined |
-| Settings | Settings |
-| Notifications | Bell |
+| Dashboard | `LayoutDashboard` |
+| Events | `CalendarDays` |
+| Bookings | `Inbox` |
+| Clients | `ContactRound` |
+| Services | `BriefcaseBusiness` |
+| Crew | `UsersRound` / `Camera` |
+| Tasks | `ListChecks` |
+| Payments | `Wallet` |
+| Documentation | `Images` |
+| Reports | `ChartNoAxesCombined` |
+| Calendar | `CalendarRange` |
+| Client Bookings | `CalendarCheck` / `CalendarPlus` |
+| My Assignments | `ClipboardList` |
+| Profile / Users | `Users` |
+| Settings | `Settings` |
+| Notifications | `Bell` |
+| Navigation / Actions | `Menu`, `LogOut`, `ArrowLeft`, `ArrowRight`, `ChevronLeft`, `ChevronRight`, `Plus`, `Sparkles`, `X` |
 
 Icon rules:
 
@@ -870,44 +816,39 @@ Do not introduce a separate CSS framework.
 
 ## 16.1 Theme Configuration
 
-Use centralized design tokens.
-
-For Tailwind CSS v4, configure the theme in the main CSS file using @theme.
-
-Example:
+Use centralized design tokens in `resources/css/app.css`:
 
 ```css
 @import "tailwindcss";
 
-@theme {
-    /* Brand Colors */
-    --color-brand-midnight: #0A0F14;
-    --color-brand-primary: #0F3D3E;
-    --color-brand-secondary: #2E6F73;
-    --color-brand-muted: #7F8A9B;
-    --color-brand-beige: #EADCC8;
-    --color-brand-accent: #C6601F;
+:root {
+    color-scheme: dark;
+    --color-midnight: #091004;
+    --color-bg-elevated: #0e1707;
+    --color-lime: #b8ec2c;
+    --color-lime-bright: #d7f970;
+    --color-lime-soft: #e4fa8d;
+    --color-lime-deep: #86b817;
+    --color-on-lime: #091004;
+    --color-slate: #748469;
+    --color-text: #f5f9ed;
+    --color-text-secondary: #a6b59b;
+    --color-border: #263819;
+    --color-border-strong: #395326;
+    --color-surface: #121c0a;
+    --color-surface-raised: #18250e;
+    --color-surface-hover: #213214;
+    --color-success: #4ade80;
+    --color-warning: #facc15;
+    --color-error: #f87171;
+    --color-info: #60a5fa;
+    --type-display: 'Plus Jakarta Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-interface: 'Plus Jakarta Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
 
-    /* Neutral Colors */
-    --color-background: #0A0F14;
-    --color-surface: #111B20;
-    --color-surface-elevated: #17272B;
-    --color-surface-interactive: #1D3437;
-    --color-border: #26383A;
-
-    --color-text-primary: #FAF9F4;
-    --color-text-secondary: #C4C8C5;
-    --color-text-muted: #7F8A9B;
-
-    /* Semantic Colors */
-    --color-success: #22C55E;
-    --color-warning: #F59E0B;
-    --color-danger: #EF4444;
-    --color-info: #3B82F6;
-
-    /* Typography */
-    --font-display: "Playfair Display", serif;
-    --font-sans: "DM Sans", sans-serif;
+@theme inline {
+    --font-sans: var(--font-interface);
+    --font-display: var(--type-display);
 }
 ```
 
@@ -947,24 +888,21 @@ Avoid duplicating large blocks of styling across Blade templates.
 
 The following rules are mandatory.
 
-1. All application pages must follow the Dark Teal Modern identity.
-2. Sidebar must use Deep Teal (#0F3D3E).
-3. Burnt Orange (#C6601F) must only be used for limited highlights.
-4. Midnight (#0A0F14) is the primary dark foundation.
-5. Playfair Display is reserved for selected display headings.
-6. DM Sans is the primary interface font.
-7. Components must use consistent border radius.
-8. Buttons must share consistent sizes and states.
-9. Form fields must share consistent styling.
-10. Data tables must follow the same visual structure.
-11. Status badges must use consistent semantic colors.
-12. Responsive behavior is mandatory.
-13. All role dashboards must use the same visual language.
-14. Avoid generic default admin templates.
-15. Avoid excessive gradients and decorative effects.
-16. Avoid excessive glassmorphism and neumorphism.
-17. Avoid mixing light and dark themes inconsistently.
-18. Accessibility must not be sacrificed for aesthetics.
+1. All application pages must follow the **Deep Olive & Electric Lime** identity.
+2. Sidebar must use Elevated Olive (`#0E1707`) with Electric Lime active pill (`#B8EC2C` → `#DDF976`).
+3. Electric Lime (`#B8EC2C` / `#D7F970`) is used for primary pill buttons, hero/CTA surfaces, and primary highlights.
+4. Obsidian Olive (`#091004`) is the primary dark foundation and text color on lime surfaces.
+5. `Plus Jakarta Sans` (with `DM Sans` fallback) is the unified display and interface font.
+6. Components must use consistent border radius (`999px` pills/icons, `14px` inputs, `20px` cards, `24–32px` modals/heroes).
+7. Buttons must share consistent pill shapes, sizes, and states.
+8. Form fields must share consistent styling.
+9. Data tables must follow the same visual structure.
+10. Status badges must use consistent semantic colors.
+11. Responsive behavior is mandatory.
+12. All role dashboards must use the same visual language.
+13. Avoid generic default admin templates.
+14. Avoid mixing light and dark themes inconsistently outside the intentional two-tone lime/olive contrast.
+15. Accessibility must not be sacrificed for aesthetics.
 
 ---
 
@@ -974,7 +912,7 @@ The AI Agent must treat this document as the authoritative visual design specifi
 
 Before implementing a page:
 
-1. Review this STYLE_GUIDE.md.
+1. Review this `StyleGuide.md`.
 2. Identify existing reusable components.
 3. Reuse the established color tokens.
 4. Follow typography rules.
@@ -1004,22 +942,18 @@ Any major design-system modification must be documented and approved before impl
 
 # 19. FINAL DESIGN DEFINITION
 
-The Event Management & Scheduling System uses a Dark Teal Modern design system inspired by the supplied palette and component references.
+The Event Management & Scheduling System uses a **Deep Olive & Electric Lime** design system inspired by `referensi ui.jpg`.
 
 The visual identity is built around:
 
-- Midnight dark foundation.
-- Deep Teal primary identity.
-- Muted Teal secondary elements.
-- Slate supporting information.
-- Warm Beige decorative highlights.
-- Limited Burnt Orange accents.
-- Playfair Display display typography.
-- DM Sans interface typography.
-- Rounded and structured components.
-- Subtle depth and controlled shadows.
-- Consistent responsive layouts.
+- Obsidian Olive (`#091004`) and Elevated Olive (`#0E1707`) dark foundations.
+- Electric Lime (`#B8EC2C`) and Bright Lime (`#D7F970`) primary accents and two-tone feature cards.
+- Dark Olive surfaces (`#121C0A`, `#18250E`) with subtle borders (`#263819`).
+- Olive Slate (`#748469`) supporting information.
+- `Plus Jakarta Sans` + `DM Sans` geometric sans-serif typography with tabular numbers.
+- Generous rounded cards and pill-shaped interactive controls.
+- Consistent responsive layouts across all roles.
 
-The final experience must feel elegant, modern, professional, and operationally efficient.
+The final experience must feel modern, bold, high-contrast, and operationally efficient.
 
-**End of STYLE_GUIDE.md**
+**End of StyleGuide.md**

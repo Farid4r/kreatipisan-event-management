@@ -1,7 +1,7 @@
 <x-layouts.guest title="Masuk">
     <main class="auth-layout">
         <section class="auth-aside" aria-labelledby="welcome-heading">
-            <a class="auth-brand brand-lockup" href="{{ route('login') }}"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""><span>Kreatipisan</span></a>
+            <a class="auth-brand brand-lockup" href="{{ route('login') }}"><span class="brand-mark-pill"><img class="brand-mark" src="{{ asset('logo.svg') }}" alt=""></span><span>Kreatipisan</span></a>
             <div>
                 <h1 id="welcome-heading">Acara tertata, hari terasa ringan.</h1>
                 <p>Masuk untuk mengelola jadwal dan pekerjaan acara Anda.</p>
